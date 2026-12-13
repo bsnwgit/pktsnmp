@@ -159,7 +159,7 @@ function StatusBadge({ label, value }: { label: string; value: number | null }) 
   const down = value === 0
   return (
     <div className="flex items-center gap-1.5">
-      <span className={`w-2 h-2 rounded-full flex-shrink-0 ${up ? 'bg-green-500' : down ? 'bg-red-500' : 'bg-gray-500'}`} />
+      <span className={`w-2 h-2 rounded-full shrink-0 ${up ? 'bg-green-500' : down ? 'bg-red-500' : 'bg-gray-500'}`} />
       <span className="text-xs text-gray-400">{label}</span>
       <span className={`text-xs font-medium ${up ? 'text-green-400' : down ? 'text-red-400' : 'text-gray-500'}`}>
         {value == null ? '—' : up ? 'Up' : 'Down'}
@@ -227,7 +227,7 @@ export default function DeviceMetricsPanel({ device, onClose }: Props) {
     <div className="fixed inset-y-0 right-0 w-80 bg-gray-950 border-l border-gray-800 shadow-2xl z-40 flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-800 bg-gray-900">
-        <span className="relative flex-shrink-0">
+        <span className="relative shrink-0">
           <span className={`w-2.5 h-2.5 rounded-full block ${dotColor}`} />
           {device.status === 'down' && (
             <span className="absolute inset-0 rounded-full animate-ping bg-red-500 opacity-60" />

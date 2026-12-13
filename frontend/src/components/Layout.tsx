@@ -215,7 +215,7 @@ export default function Layout({ children, chromeless = false }: { children: Rea
 
       <aside
         className={clsx(
-          'f-drawer w-[min(82vw,320px)] md:w-[210px] flex-shrink-0 flex flex-col py-5 border-r border-blue-500/25',
+          'f-drawer w-[min(82vw,320px)] md:w-[210px] shrink-0 flex flex-col py-5 border-r border-blue-500/25',
           // Off-canvas overlay on a phone, the desk rail from md up. The md:
           // resets are what keep the desktop rendering unchanged.
           //
@@ -244,9 +244,9 @@ export default function Layout({ children, chromeless = false }: { children: Rea
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) => clsx(
-                  'group relative flex items-center gap-3 pl-4 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+                  'group relative flex items-center gap-3 pl-4 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
                   isActive
-                    ? 'text-blue-300 bg-gradient-to-r from-blue-500/10 to-transparent'
+                    ? 'text-blue-300 bg-linear-to-r from-blue-500/10 to-transparent'
                     : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.035]',
                 )}
               >
@@ -279,9 +279,9 @@ export default function Layout({ children, chromeless = false }: { children: Rea
           <NavLink
             to="/documentation"
             className={({ isActive }) => clsx(
-              'group relative flex items-center gap-3 pl-4 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-[0.1em] md:tracking-[0.13em] transition-colors',
+              'group relative flex items-center gap-3 pl-4 pr-3 py-3.5 md:py-2.5 text-[13px] md:text-[11.5px] uppercase tracking-widest md:tracking-[0.13em] transition-colors',
               isActive
-                ? 'text-blue-300 bg-gradient-to-r from-blue-500/10 to-transparent'
+                ? 'text-blue-300 bg-linear-to-r from-blue-500/10 to-transparent'
                 : 'text-gray-400 hover:text-white hover:bg-blue-500/[0.035]',
             )}
           >
@@ -299,7 +299,7 @@ export default function Layout({ children, chromeless = false }: { children: Rea
             {user?.username?.[0]?.toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] text-white truncate tracking-[0.1em]">{user?.username}</p>
+            <p className="text-[11px] text-white truncate tracking-widest">{user?.username}</p>
             <p className="f-lbl mt-0.5">{user?.role}</p>
           </div>
           {user?.authProvider === 'local' && (
@@ -321,7 +321,7 @@ export default function Layout({ children, chromeless = false }: { children: Rea
 
       {/* ── centre ─────────────────────────────────────────────────────── */}
       <div className="flex-1 flex flex-col overflow-hidden">
-        <header className="h-12 flex-shrink-0 border-b border-blue-500/25 flex items-center px-4 md:px-6 gap-3 md:gap-5">
+        <header className="h-12 shrink-0 border-b border-blue-500/25 flex items-center px-4 md:px-6 gap-3 md:gap-5">
           {/* On the desk this bar holds a status readout and little else, so
               the drawer control and the lockup fit into it without displacing
               anything that was already there. The readout is what gives way on

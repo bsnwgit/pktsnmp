@@ -281,7 +281,7 @@ function buildTimeline(
 
 function StatusDot({ status }: { status: string }) {
   return (
-    <span className={`inline-block w-2 h-2 rounded-full flex-shrink-0 ${STATUS_COLOR[status] ?? 'bg-gray-400'}`} />
+    <span className={`inline-block w-2 h-2 rounded-full shrink-0 ${STATUS_COLOR[status] ?? 'bg-gray-400'}`} />
   )
 }
 
@@ -505,7 +505,7 @@ function DeviceCard({ card, onClick }: { card: DeviceMetricsCard; onClick: () =>
         device.enabled
           ? 'hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-900/10 cursor-pointer'
           : 'cursor-not-allowed',
-        'focus:outline-none focus:ring-2 focus:ring-blue-500/40',
+        'focus:outline-hidden focus:ring-2 focus:ring-blue-500/40',
         'ring-2 ring-transparent',
         STATUS_RING[status] ?? 'ring-gray-400/30',
         has_data
@@ -523,8 +523,8 @@ function DeviceCard({ card, onClick }: { card: DeviceMetricsCard; onClick: () =>
 
       <div className="flex items-center gap-4 p-3 flex-wrap lg:flex-nowrap">
         {/* Identity */}
-        <div className="flex items-center gap-2.5 min-w-[180px] flex-shrink-0">
-          <DeviceTypeIcon type={device.device_type} size={18} className="text-blue-300 flex-shrink-0" />
+        <div className="flex items-center gap-2.5 min-w-[180px] shrink-0">
+          <DeviceTypeIcon type={device.device_type} size={18} className="text-blue-300 shrink-0" />
           <div className="min-w-0">
             <p className="font-semibold text-sm text-gray-100 truncate">{device.name}</p>
             <p className="text-xs text-gray-500 font-mono truncate">{device.ip}</p>
@@ -536,7 +536,7 @@ function DeviceCard({ card, onClick }: { card: DeviceMetricsCard; onClick: () =>
         </div>
 
         {/* Badges */}
-        <div className="flex flex-wrap gap-1 min-w-[90px] max-w-[170px] flex-shrink-0">
+        <div className="flex flex-wrap gap-1 min-w-[90px] max-w-[170px] shrink-0">
           {device.org  && <span className="text-xs px-1.5 py-0.5 rounded bg-blue-900/30 text-blue-300">{device.org}</span>}
           {device.site && <span className="text-xs px-1.5 py-0.5 rounded bg-purple-900/30 text-purple-300">{device.site}</span>}
           {device.device_type && (
@@ -572,7 +572,7 @@ function DeviceCard({ card, onClick }: { card: DeviceMetricsCard; onClick: () =>
         </div>
 
         {/* Action */}
-        <div className="flex items-center flex-shrink-0 pl-1">
+        <div className="flex items-center shrink-0 pl-1">
           {device.enabled && <span className="text-xs text-blue-400/50 whitespace-nowrap">View metrics →</span>}
         </div>
       </div>
@@ -610,13 +610,13 @@ function IfaceRow({
   return (
     <div onClick={onClick} role="button" tabIndex={0} className={cls}>
       <div className="flex items-center gap-2">
-        <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dot}`} />
+        <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dot}`} />
         <span className="truncate font-medium flex-1">{iface.name}</span>
         {onHide && (
           <button
             onClick={e => { e.stopPropagation(); onHide(iface.interface_label) }}
             title="Hide this interface"
-            className="flex-shrink-0 opacity-0 group-hover:opacity-100 text-gray-500 hover:text-gray-200 transition-opacity px-1"
+            className="shrink-0 opacity-0 group-hover:opacity-100 text-gray-500 hover:text-gray-200 transition-opacity px-1"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0112 4.5c4.756 0 8.774 3.162 10.066 7.498a10.522 10.522 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
@@ -834,7 +834,7 @@ export default function MetricsPage() {
     <div className="min-h-screen bg-gray-950 text-gray-100">
 
       {/* Top bar */}
-      <div className="sticky top-0 z-20 bg-gray-950/95 backdrop-blur border-b border-gray-800 px-6 py-3">
+      <div className="sticky top-0 z-20 bg-gray-950/95 backdrop-blur-sm border-b border-gray-800 px-6 py-3">
         <div className="flex items-center gap-3 flex-wrap">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-1.5 text-sm min-w-0">
@@ -852,7 +852,7 @@ export default function MetricsPage() {
                 value={selectedCard.device.id}
                 onChange={e => goDevice(Number(e.target.value))}
                 title="Switch device"
-                className="bg-transparent text-gray-200 font-medium text-sm rounded px-1 py-0.5 max-w-[200px] cursor-pointer hover:bg-gray-800/60 focus:outline-none focus:ring-1 focus:ring-blue-500/40 border-none"
+                className="bg-transparent text-gray-200 font-medium text-sm rounded px-1 py-0.5 max-w-[200px] cursor-pointer hover:bg-gray-800/60 focus:outline-hidden focus:ring-1 focus:ring-blue-500/40 border-none"
               >
                 {overviewCards.filter(c => c.device.enabled).map(c => (
                   <option key={c.device.id} value={c.device.id} className="bg-gray-900 text-gray-200">
@@ -932,16 +932,16 @@ export default function MetricsPage() {
             <input
               type="text" placeholder="Search devices…" value={searchQ}
               onChange={e => setSearchQ(e.target.value)}
-              className="flex-1 min-w-[180px] max-w-xs bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+              className="flex-1 min-w-[180px] max-w-xs bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500/40"
             />
             <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
-              className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+              className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 focus:outline-hidden focus:ring-2 focus:ring-blue-500/40">
               <option value="">All types</option>
               {allTypes.map(t => <option key={t} value={t}>{t.replace('_', ' ')}</option>)}
             </select>
             {allOrgs.length > 1 && (
               <select value={orgFilter} onChange={e => setOrgFilter(e.target.value)}
-                className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500/40">
+                className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-gray-300 focus:outline-hidden focus:ring-2 focus:ring-blue-500/40">
                 <option value="">All orgs</option>
                 {allOrgs.map(o => <option key={o} value={o}>{o}</option>)}
               </select>
@@ -976,7 +976,7 @@ export default function MetricsPage() {
         <div className="flex overflow-hidden" style={{ height: 'calc(100vh - 57px)' }}>
 
           {/* Interface sidebar */}
-          <aside className="w-56 flex-shrink-0 border-r border-gray-800 bg-gray-950 flex flex-col">
+          <aside className="w-56 shrink-0 border-r border-gray-800 bg-gray-950 flex flex-col">
             {/* Device mini-header */}
             <div className="p-3 border-b border-gray-800">
               <div className="flex items-center gap-2 mb-1">
@@ -1008,7 +1008,7 @@ export default function MetricsPage() {
               />
               {ifLoading && (
                 <div className="flex items-center gap-2 px-3 py-2">
-                  <svg className="animate-spin w-4 h-4 text-blue-400 flex-shrink-0" viewBox="0 0 24 24" fill="none">
+                  <svg className="animate-spin w-4 h-4 text-blue-400 shrink-0" viewBox="0 0 24 24" fill="none">
                     <circle className="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/>
                     <path className="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
                   </svg>
@@ -1241,12 +1241,12 @@ export default function MetricsPage() {
                 <div className="space-y-1.5 max-h-48 overflow-y-auto">
                   {history!.alert_events.map(ae => (
                     <div key={ae.id} className="flex items-start gap-3 text-xs">
-                      <span className={`flex-shrink-0 font-medium mt-0.5 ${ae.severity === 'critical' ? 'text-red-400' : ae.severity === 'warning' ? 'text-yellow-400' : 'text-blue-400'}`}>
+                      <span className={`shrink-0 font-medium mt-0.5 ${ae.severity === 'critical' ? 'text-red-400' : ae.severity === 'warning' ? 'text-yellow-400' : 'text-blue-400'}`}>
                         {ae.severity.toUpperCase()}
                       </span>
-                      <span className="text-gray-400 font-mono flex-shrink-0">{new Date(toUtc(ae.fired_at)).toLocaleString()}</span>
+                      <span className="text-gray-400 font-mono shrink-0">{new Date(toUtc(ae.fired_at)).toLocaleString()}</span>
                       <span className="text-gray-300">{ae.rule_name} — {ae.message}</span>
-                      {ae.resolved_at && <span className="text-green-600 ml-auto flex-shrink-0">resolved</span>}
+                      {ae.resolved_at && <span className="text-green-600 ml-auto shrink-0">resolved</span>}
                     </div>
                   ))}
                 </div>
@@ -1261,7 +1261,7 @@ export default function MetricsPage() {
                   {history!.trap_events.map(te => (
                     <div key={te.id} className="flex items-center gap-3 text-xs">
                       <span className="text-yellow-500">⚡</span>
-                      <span className="text-gray-400 font-mono flex-shrink-0">{new Date(toUtc(te.received_at)).toLocaleString()}</span>
+                      <span className="text-gray-400 font-mono shrink-0">{new Date(toUtc(te.received_at)).toLocaleString()}</span>
                       <span className="text-gray-300 font-mono">{te.trap_oid ?? 'unknown OID'}</span>
                       {te.source_ip && <span className="text-gray-600">{te.source_ip}</span>}
                     </div>
