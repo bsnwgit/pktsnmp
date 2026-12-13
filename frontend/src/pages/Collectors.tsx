@@ -199,20 +199,20 @@ function SSHModal({ collector, onClose, onSaved }: {
               <label className="text-xs text-gray-400 block mb-1">Host (override)</label>
               <input value={form.ssh_host} onChange={e => setF('ssh_host', e.target.value)}
                 placeholder={collector.ip ?? 'uses collector IP'}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
               <p className="text-xs text-gray-600 mt-0.5">Leave blank to use collector IP</p>
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">Port</label>
               <input type="number" value={form.ssh_port} onChange={e => setF('ssh_port', e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
           </div>
 
           <div>
             <label className="text-xs text-gray-400 block mb-1">SSH username</label>
             <input value={form.ssh_user} onChange={e => setF('ssh_user', e.target.value)} placeholder="ssh-user"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
           </div>
 
           {/* Auth type */}
@@ -261,7 +261,7 @@ function SSHModal({ collector, onClose, onSaved }: {
                     onChange={e => setF('keyText', e.target.value)}
                     placeholder="-----BEGIN RSA PRIVATE KEY-----&#10;...&#10;-----END RSA PRIVATE KEY-----"
                     rows={5}
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 resize-none"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500 resize-none"
                   />
                   {keyHasSaved && (
                     <button onClick={() => setF('keyMode', 'keep')} className="text-xs text-gray-500 hover:text-gray-300">← Keep existing key</button>
@@ -284,7 +284,7 @@ function SSHModal({ collector, onClose, onSaved }: {
                   <label className="text-xs text-gray-400 block">SSH password (encrypted at rest)</label>
                   <input type="password" value={form.passwordText} onChange={e => setF('passwordText', e.target.value)}
                     placeholder="password"
-                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
                   {pwdHasSaved && (
                     <button onClick={() => setF('passwordMode', 'keep')} className="text-xs text-gray-500 hover:text-gray-300">← Keep existing password</button>
                   )}
@@ -298,12 +298,12 @@ function SSHModal({ collector, onClose, onSaved }: {
             <div>
               <label className="text-xs text-gray-400 block mb-1">Config path</label>
               <input value={form.otelcol_config_path} onChange={e => setF('otelcol_config_path', e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">Service name</label>
               <input value={form.otelcol_service} onChange={e => setF('otelcol_service', e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
           </div>
 
@@ -575,7 +575,7 @@ export default function Collectors() {
             ? 'bg-green-900/20 border-green-700/40 text-green-400'
             : 'bg-red-900/20 border-red-700/40 text-red-400'}`}>
           <span className="text-xs">{syncResult.ok ? '✓ ' : '✗ '}{syncResult.message}</span>
-          <button onClick={() => setSyncResult(null)} className="text-xs opacity-60 hover:opacity-100 flex-shrink-0">✕</button>
+          <button onClick={() => setSyncResult(null)} className="text-xs opacity-60 hover:opacity-100 shrink-0">✕</button>
         </div>
       )}
 
@@ -587,18 +587,18 @@ export default function Collectors() {
             <div>
               <label className="text-xs text-gray-400 block mb-1">Name *</label>
               <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} placeholder="collector-1"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">IP address</label>
               <input value={form.ip} onChange={e => setForm(f => ({ ...f, ip: e.target.value }))} placeholder="COLLECTOR-2-IP"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
           </div>
           <div>
             <label className="text-xs text-gray-400 block mb-1">Description</label>
             <input value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} placeholder="Remote otelcol collector"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
           <div className="flex gap-2">
@@ -680,7 +680,7 @@ export default function Collectors() {
                   <td data-label="Status" className="px-5 py-3">
                     <div className="text-xs">
                       <span className="flex items-center gap-1.5">
-                        <span className={`w-2 h-2 rounded-full flex-shrink-0 ${statusDot(c.effective_status)}`}></span>
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${statusDot(c.effective_status)}`}></span>
                         <span className={`capitalize ${statusText(c.effective_status)}`}>{c.effective_status}</span>
                       </span>
                       {c.effective_status === 'error' && c.auth_failure_count > 0 && (
@@ -784,11 +784,11 @@ export default function Collectors() {
                 <div className="max-h-40 overflow-y-auto space-y-1.5">
                   {importResult.tokens.map(t => (
                     <div key={t.id} className="flex items-center gap-2">
-                      <span className="text-xs text-gray-300 w-28 truncate flex-shrink-0" title={t.name}>{t.name}</span>
+                      <span className="text-xs text-gray-300 w-28 truncate shrink-0" title={t.name}>{t.name}</span>
                       <input readOnly value={t.api_token}
                         className="flex-1 min-w-0 bg-gray-900 border border-gray-700 rounded px-2 py-1 text-xs text-white font-mono" />
                       <button onClick={() => copyToClipboard(t.api_token)}
-                        className="px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 text-white rounded flex-shrink-0">Copy</button>
+                        className="px-2 py-1 text-xs bg-gray-700 hover:bg-gray-600 text-white rounded shrink-0">Copy</button>
                     </div>
                   ))}
                 </div>

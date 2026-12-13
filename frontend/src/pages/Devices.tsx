@@ -155,12 +155,12 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
             <div>
               <label className="text-xs text-gray-400 block mb-1">Name *</label>
               <input value={form.name} onChange={e => setF('name', e.target.value)} required placeholder="Core Switch"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">IP address *</label>
               <input value={form.ip} onChange={e => setF('ip', e.target.value)} required placeholder="192.168.1.1"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
           </div>
 
@@ -181,7 +181,7 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
             const siteList     = [...new Set([...(form.site     ? [form.site]     : []), ...siteOptions])]
             const locationList = [...new Set([...(form.location ? [form.location] : []), ...locationOptions])]
 
-            const selectCls = "w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500"
+            const selectCls = "w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500"
 
             return (
               <div className="grid grid-cols-4 gap-4">
@@ -254,14 +254,14 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
             <div>
               <label className="text-xs text-gray-400 block mb-1">Device type</label>
               <select value={form.device_type} onChange={e => setF('device_type', e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                 {DEVICE_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
               </select>
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">Collector</label>
               <select value={form.collector_id} onChange={e => setF('collector_id', Number(e.target.value))}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                 {collectors.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
             </div>
@@ -270,7 +270,7 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
           <div>
             <label className="text-xs text-gray-400 block mb-1">Parent device</label>
             <select value={form.parent_device_id} onChange={e => setF('parent_device_id', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
               <option value="">— none (root node) —</option>
               {allDevices
                 .filter(d => d.id !== device?.id)  // can't be own parent
@@ -284,7 +284,7 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
           <div>
             <label className="text-xs text-gray-400 block mb-1">HA role</label>
             <select value={form.ha_role} onChange={e => setF('ha_role', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
               <option value="">— none —</option>
               <option value="active">Active</option>
               <option value="passive">Passive (standby)</option>
@@ -297,7 +297,7 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
             <div>
               <label className="text-xs text-gray-400 block mb-1">HA peer device</label>
               <select value={form.ha_peer_id} onChange={e => setF('ha_peer_id', e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                 <option value="">— none —</option>
                 {allDevices
                   .filter(d => d.id !== device?.id && (d.ha_role === 'active' || d.ha_role === 'passive'))
@@ -312,7 +312,7 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
           <div>
             <label className="text-xs text-gray-400 block mb-1">Credential *</label>
             <select value={form.credential_id} onChange={e => setF('credential_id', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
               <option value="">— select credential —</option>
               {credentials.map(c => (
                 <option key={c.id} value={c.id}>
@@ -334,14 +334,14 @@ function DeviceFormModal({ device, collectors, credentials, allDevices, hierarch
             <div>
               <label className="text-xs text-gray-400 block mb-1">otelcol label</label>
               <input value={form.otelcol_label} onChange={e => setF('otelcol_label', e.target.value)} placeholder="SITE/DEVICE"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
               <p className="text-xs text-gray-500 mt-0.5">Matches SNMP/LABEL in otelcol metric names</p>
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">Poll interval override (s)</label>
               <input type="number" value={form.poll_interval_override} onChange={e => setF('poll_interval_override', e.target.value)}
                 placeholder="60 (use global default)"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
           </div>
 
@@ -544,10 +544,10 @@ export default function Devices() {
 
       <div className="flex items-center gap-2 flex-wrap">
         <input value={filter} onChange={e => setFilter(e.target.value)} placeholder="Filter by name, IP, org, group, site…"
-          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-52 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-52 focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
         {filter && <button onClick={() => setFilter('')} className="text-xs text-gray-500 hover:text-gray-300">✕</button>}
         <select value={String(collectorFilter)} onChange={e => setCollectorFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))}
-          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+          className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
           <option value="all">All collectors</option>
           {collectors.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
@@ -604,7 +604,7 @@ export default function Devices() {
                   <td className="px-5 py-3 text-gray-400 text-xs hidden lg:table-cell">{d.credential_name ?? '—'}</td>
                   <td className="px-5 py-3">
                     <span className="flex items-center gap-1.5 text-xs">
-                      <span className={`w-2 h-2 rounded-full flex-shrink-0 ${statusDot(d.status, d.enabled)}`}></span>
+                      <span className={`w-2 h-2 rounded-full shrink-0 ${statusDot(d.status, d.enabled)}`}></span>
                       <span className="text-gray-300 capitalize">{d.enabled ? d.status : 'disabled'}</span>
                     </span>
                   </td>

@@ -52,7 +52,7 @@ function TextInput({ value, onChange, placeholder = '', secret = false, mono = f
       value={value}
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
-      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''}`}
+      className={`w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 ${mono ? 'font-mono' : ''}`}
     />
   )
 }
@@ -65,7 +65,7 @@ function NumberInput({ value, onChange, min, max }: {
       type="number" min={min} max={max}
       value={value}
       onChange={e => onChange(parseInt(e.target.value) || 0)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     />
   )
 }
@@ -89,7 +89,7 @@ function SelectInput({ value, onChange, options }: {
     <select
       value={value}
       onChange={e => onChange(e.target.value)}
-      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+      className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-2 focus:ring-blue-500"
     >
       {options.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
@@ -549,7 +549,7 @@ function CertTextarea({ value, onChange, rows = 4, placeholder = 'MIIDp…', sec
         onChange={e => onChange(e.target.value)}
         rows={rows}
         placeholder={placeholder}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       {dragging && (
         <div className="absolute inset-0 flex items-center justify-center rounded-lg pointer-events-none">
@@ -590,7 +590,7 @@ function MetadataPasteBox({ onParsed }: {
         onChange={e => handleChange(e.target.value)}
         rows={5}
         placeholder={'<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" …>'}
-        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono resize-y"
+        className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono resize-y"
       />
       {status === 'ok'    && <p className="text-xs text-emerald-400">✓ {msg}</p>}
       {status === 'error' && <p className="text-xs text-red-400">✗ {msg}</p>}
@@ -751,7 +751,7 @@ function IntegrationFormModal({ integration, onClose, onSaved }: {
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500'
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50" onClick={onClose}>
@@ -1326,7 +1326,7 @@ export default function Settings() {
       {/* Security */}
       {tab === 'security' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {SECURITY_TABS.filter(st => !st.adminOnly || isAdmin).map(st => (
               <button
                 key={st.id}
@@ -1547,7 +1547,7 @@ export default function Settings() {
       {/* Data */}
       {tab === 'data' && (
         <div className="flex gap-4 items-start">
-          <div className="flex flex-col gap-1.5 w-48 flex-shrink-0">
+          <div className="flex flex-col gap-1.5 w-48 shrink-0">
             {DATA_TABS.map(dt => (
               <button
                 key={dt.id}
@@ -1932,7 +1932,7 @@ export default function Settings() {
               </Field>
               <Field label="Payload template" hint="Jinja2 template; vars: alert_name, message, severity, fired_at">
                 <textarea value={str('notify_webhook_payload_template')} onChange={e => set('notify_webhook_payload_template', e.target.value)}
-                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  rows={4} className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
               </Field>
               <SendTestButton channel="webhook" />
             </>
@@ -2259,7 +2259,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
         </div>
         <button
           onClick={() => onToggleSSL(!sslEnabled)}
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${sslEnabled ? 'bg-blue-600' : 'bg-gray-600'}`}
+          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-hidden ${sslEnabled ? 'bg-blue-600' : 'bg-gray-600'}`}
         >
           <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${sslEnabled ? 'translate-x-6' : 'translate-x-1'}`} />
         </button>
@@ -2269,7 +2269,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
         <div className="bg-gray-800 border border-gray-700 rounded-xl p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-green-400 flex-shrink-0"></span>
+              <span className="w-2 h-2 rounded-full bg-green-400 shrink-0"></span>
               <span className="text-sm font-medium text-white">Certificate installed</span>
             </div>
             <span className={`text-xs font-medium ${expColor}`}>{expBadge}</span>
@@ -2284,7 +2284,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
         </div>
       ) : (
         <div className="flex items-center gap-2 text-sm text-white">
-          <span className="w-2 h-2 rounded-full bg-gray-600 flex-shrink-0"></span>
+          <span className="w-2 h-2 rounded-full bg-gray-600 shrink-0"></span>
           No certificate installed · running HTTP
         </div>
       )}
@@ -2308,7 +2308,7 @@ function SslPanel({ sslEnabled, onToggleSSL }: { sslEnabled: boolean; onToggleSS
             <label className="block text-xs text-gray-400 mb-1">Passphrase</label>
             <input type="password" value={passphrase} onChange={e => setPassphrase(e.target.value)}
               placeholder="PFX passphrase"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500" />
           </div>
           <div className="flex items-center gap-3">
             <button onClick={uploadPfx} disabled={!pfxReady || uploading}
@@ -2408,12 +2408,12 @@ function CredentialFormModal({ cred, onClose, onSaved }: {
             <div>
               <label className="text-xs text-gray-400 block mb-1">Name *</label>
               <input value={form.name} onChange={e => setF('name', e.target.value)} required placeholder="e.g. v2c-site1, v3-site2-authPriv"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">SNMP version</label>
               <select value={form.snmp_version} onChange={e => setF('snmp_version', e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                 {['v1', 'v2c', 'v3'].map(v => <option key={v} value={v}>{v}</option>)}
               </select>
             </div>
@@ -2421,14 +2421,14 @@ function CredentialFormModal({ cred, onClose, onSaved }: {
           <div>
             <label className="text-xs text-gray-400 block mb-1">Description</label>
             <input value={form.description} onChange={e => setF('description', e.target.value)} placeholder="e.g. Site1 v2c read-only"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
           </div>
 
           {form.snmp_version !== 'v3' && (
             <div>
               <label className="text-xs text-gray-400 block mb-1">Community string</label>
               <input value={form.community} onChange={e => setF('community', e.target.value)} placeholder="public"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
           )}
 
@@ -2439,12 +2439,12 @@ function CredentialFormModal({ cred, onClose, onSaved }: {
                 <div>
                   <label className="text-xs text-gray-400 block mb-1">Security name</label>
                   <input value={form.security_name} onChange={e => setF('security_name', e.target.value)}
-                    className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                    className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
                 </div>
                 <div>
                   <label className="text-xs text-gray-400 block mb-1">Security level</label>
                   <select value={form.security_level} onChange={e => setF('security_level', e.target.value)}
-                    className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                    className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                     {['noAuthNoPriv', 'authNoPriv', 'authPriv'].map(v => <option key={v} value={v}>{v}</option>)}
                   </select>
                 </div>
@@ -2453,14 +2453,14 @@ function CredentialFormModal({ cred, onClose, onSaved }: {
                     <div>
                       <label className="text-xs text-gray-400 block mb-1">Auth protocol</label>
                       <select value={form.auth_protocol} onChange={e => setF('auth_protocol', e.target.value)}
-                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                         {['MD5', 'SHA', 'SHA256', 'SHA384', 'SHA512'].map(v => <option key={v} value={v}>{v}</option>)}
                       </select>
                     </div>
                     <div>
                       <label className="text-xs text-gray-400 block mb-1">Auth key {editing ? '(leave blank to keep)' : '*'}</label>
                       <input type="password" value={form.auth_key} onChange={e => setF('auth_key', e.target.value)}
-                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
                     </div>
                   </>
                 )}
@@ -2469,14 +2469,14 @@ function CredentialFormModal({ cred, onClose, onSaved }: {
                     <div>
                       <label className="text-xs text-gray-400 block mb-1">Privacy protocol</label>
                       <select value={form.priv_protocol} onChange={e => setF('priv_protocol', e.target.value)}
-                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                         {['DES', 'AES128', 'AES192', 'AES256'].map(v => <option key={v} value={v}>{v}</option>)}
                       </select>
                     </div>
                     <div>
                       <label className="text-xs text-gray-400 block mb-1">Privacy key {editing ? '(leave blank to keep)' : '*'}</label>
                       <input type="password" value={form.priv_key} onChange={e => setF('priv_key', e.target.value)}
-                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                        className="w-full bg-gray-900 border border-gray-600 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
                     </div>
                   </>
                 )}
@@ -2699,12 +2699,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
           <div>
             <label className="text-xs text-white block mb-1">Username</label>
             <input value={form.username} onChange={e => setF('username', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Email</label>
             <input type="email" value={form.email} onChange={e => setF('email', e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">
@@ -2712,12 +2712,12 @@ function UserModal({ user, onClose, onSaved }: UserModalProps) {
             </label>
             <input type="password" value={form.password} onChange={e => setF('password', e.target.value)}
               placeholder={editing ? '••••••••' : 'Required'}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Role</label>
             <select value={form.role} onChange={e => setF('role', e.target.value)}
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500">
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500">
               {ROLES.map(r => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>
@@ -2765,12 +2765,12 @@ function ResetPasswordModal({ user, onClose }: ResetPwProps) {
           <div>
             <label className="text-xs text-white block mb-1">New Password</label>
             <input type="password" value={pw} onChange={e => setPw(e.target.value)} required autoFocus
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           <div>
             <label className="text-xs text-white block mb-1">Confirm Password</label>
             <input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} required
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-blue-500" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:border-blue-500" />
           </div>
           {err && <p className="text-red-400 text-xs">{err}</p>}
           <div className="flex justify-end gap-3 pt-2">
@@ -2907,7 +2907,7 @@ function ApiKeysTab({ lucidToken, onLucidChange, lucidSave }: {
     }
   }
 
-  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono'
+  const inp = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500 font-mono'
 
   return (
     <div className="space-y-6">
@@ -3139,7 +3139,7 @@ function UsersTab() {
         <p className="text-xs text-gray-500">Local accounts only — Okta SSO users are managed in Okta</p>
         <div className="flex items-center gap-2 ml-auto">
           <input value={userFilter} onChange={e => setUserFilter(e.target.value)} placeholder="Filter users…"
-            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+            className="bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-600 w-40 focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
           {userFilter && <button onClick={() => setUserFilter('')} className="text-xs text-white hover:text-white">✕</button>}
           <button onClick={() => setModal('create')}
             className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-lg transition-colors">
@@ -3319,7 +3319,7 @@ function HierarchyTab() {
             value={editing.name}
             onChange={e => setEditing(s => s && ({ ...s, name: e.target.value }))}
             onKeyDown={e => { if (e.key === 'Enter') saveEdit(); if (e.key === 'Escape') cancelEdit() }}
-            className="flex-1 min-w-0 bg-gray-800 border border-blue-600 rounded px-2 py-0.5 text-sm text-white focus:outline-none"
+            className="flex-1 min-w-0 bg-gray-800 border border-blue-600 rounded px-2 py-0.5 text-sm text-white focus:outline-hidden"
           />
           <button onClick={saveEdit} disabled={savingEdit || !editing.name.trim()} className="text-xs text-green-500 hover:text-green-400 disabled:opacity-40 px-1" title="Save">
             ✓
@@ -3470,7 +3470,7 @@ function HierarchyTab() {
             onChange={e => setNewOrg(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && addOrg()}
             placeholder="New org name…"
-            className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-2 focus:ring-blue-500"
           />
           <button
             onClick={addOrg}
@@ -3493,10 +3493,10 @@ function HierarchyTab() {
             <div key={org.id} className="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
               {/* Org row */}
               <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-800">
-                <button onClick={() => toggleOrg(org.id)} className="text-gray-400 hover:text-white transition-colors w-4 flex-shrink-0 text-xs">
+                <button onClick={() => toggleOrg(org.id)} className="text-gray-400 hover:text-white transition-colors w-4 shrink-0 text-xs">
                   {expandedOrgs.has(org.id) ? '▼' : '▶'}
                 </button>
-                <svg className="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <svg className="w-4 h-4 text-blue-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
                 {renderName('org', org.id, org.name, 'text-sm font-medium text-white')}
@@ -3519,7 +3519,7 @@ function HierarchyTab() {
                       onChange={e => setNewGroup(s => ({ ...s, [org.id]: e.target.value }))}
                       onKeyDown={e => e.key === 'Enter' && addGroup(org.id)}
                       placeholder="New group name…"
-                      className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                      className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                     />
                     <button
                       onClick={() => addGroup(org.id)}
@@ -3539,10 +3539,10 @@ function HierarchyTab() {
                         <div key={grp.id} className="bg-gray-800/50 border border-gray-700/50 rounded-lg overflow-hidden">
                           {/* Group row */}
                           <div className="flex items-center gap-2 px-3 py-2 border-b border-gray-700/50">
-                            <button onClick={() => toggleGroup(grp.id)} className="text-gray-500 hover:text-white transition-colors w-3 flex-shrink-0 text-xs">
+                            <button onClick={() => toggleGroup(grp.id)} className="text-gray-500 hover:text-white transition-colors w-3 shrink-0 text-xs">
                               {expandedGroups.has(grp.id) ? '▼' : '▶'}
                             </button>
-                            <svg className="w-3.5 h-3.5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                            <svg className="w-3.5 h-3.5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                               <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                             </svg>
@@ -3566,7 +3566,7 @@ function HierarchyTab() {
                                   onChange={e => setNewSite(s => ({ ...s, [grp.id]: e.target.value }))}
                                   onKeyDown={e => e.key === 'Enter' && addSite(grp.id)}
                                   placeholder="New site name…"
-                                  className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1 text-xs text-white placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                  className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-1 text-xs text-white placeholder-gray-600 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                                 />
                                 <button
                                   onClick={() => addSite(grp.id)}
@@ -3586,10 +3586,10 @@ function HierarchyTab() {
                                     <div key={site.id} className="bg-gray-800/40 border border-gray-700/40 rounded-lg overflow-hidden">
                                       {/* Site row */}
                                       <div className="flex items-center gap-2 px-2.5 py-1.5 border-b border-gray-700/40">
-                                        <button onClick={() => toggleSite(site.id)} className="text-gray-600 hover:text-white transition-colors w-3 flex-shrink-0 text-xs">
+                                        <button onClick={() => toggleSite(site.id)} className="text-gray-600 hover:text-white transition-colors w-3 shrink-0 text-xs">
                                           {expandedSites.has(site.id) ? '▼' : '▶'}
                                         </button>
-                                        <svg className="w-3 h-3 text-amber-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <svg className="w-3 h-3 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                           <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                                         </svg>
                                         {renderName('site', site.id, site.name, 'text-xs text-gray-300')}
@@ -3612,7 +3612,7 @@ function HierarchyTab() {
                                               onChange={e => setNewLocation(s => ({ ...s, [site.id]: e.target.value }))}
                                               onKeyDown={e => e.key === 'Enter' && addLocation(site.id)}
                                               placeholder="New location name…"
-                                              className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                              className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-gray-600 focus:outline-hidden focus:ring-1 focus:ring-blue-500"
                                             />
                                             <button
                                               onClick={() => addLocation(site.id)}
@@ -3630,7 +3630,7 @@ function HierarchyTab() {
                                             <div className="space-y-1 pl-4">
                                               {site.locations.map((loc: HierarchyLocation) => (
                                                 <div key={loc.id} className="flex items-center gap-2 py-1">
-                                                  <svg className="w-3 h-3 text-purple-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                  <svg className="w-3 h-3 text-purple-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                                                     <path fillRule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clipRule="evenodd" />
                                                   </svg>
                                                   {renderName('location', loc.id, loc.name, 'text-xs text-gray-300')}

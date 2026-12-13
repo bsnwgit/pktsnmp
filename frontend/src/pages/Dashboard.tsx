@@ -45,7 +45,7 @@ function Readout({
     <div
       className={`f-tick relative bg-gray-950 px-5 py-4 min-h-[118px] flex flex-col min-w-0 transition-colors ${
         gauge !== undefined ? 'pr-[74px]' : ''
-      } ${onClick ? 'cursor-pointer hover:bg-blue-500/[0.03]' : ''}`}
+      } ${onClick ? 'cursor-pointer hover:bg-blue-500/3' : ''}`}
       onClick={onClick}
     >
       <div className="f-lbl f-lbl-gold">{label}</div>
@@ -98,10 +98,10 @@ function useCollapseSync(signal: CollapseSignal, init = true) {
 function AlertBadge({ count, isDown }: { count: number; isDown?: boolean }) {
   if (count === 0) return null
   return (
-    <span className={`flex-shrink-0 font-mono text-[9px] px-2 py-0.5 border whitespace-nowrap ${
+    <span className={`shrink-0 font-mono text-[9px] px-2 py-0.5 border whitespace-nowrap ${
       isDown
-        ? 'text-red-500 border-red-500/40 bg-red-500/[0.06]'
-        : 'text-yellow-400 border-yellow-400/36 bg-yellow-400/[0.05]'
+        ? 'text-red-500 border-red-500/40 bg-red-500/6'
+        : 'text-yellow-400 border-yellow-400/36 bg-yellow-400/5'
     }`}>
       {count} alert{count !== 1 ? 's' : ''}
     </span>
@@ -112,7 +112,7 @@ function AlertBadge({ count, isDown }: { count: number; isDown?: boolean }) {
 
 function CollapseIcon({ expanded }: { expanded: boolean }) {
   return (
-    <span className="flex-shrink-0 w-2.5 text-[8px] leading-none text-gray-500">
+    <span className="shrink-0 w-2.5 text-[8px] leading-none text-gray-500">
       {expanded ? '▾' : '▸'}
     </span>
   )
@@ -125,7 +125,7 @@ function StatusDot({ tone, pulse, size = 6 }: { tone: string; pulse?: boolean; s
              : tone === 'f-dot-warn' ? 'rgba(240,182,74,.9)'
              : 'transparent'
   return (
-    <span className="relative flex-shrink-0" style={{ width: size, height: size }}>
+    <span className="relative shrink-0" style={{ width: size, height: size }}>
       <span className={`f-dot ${tone} absolute inset-0`} />
       {pulse && (
         <span
@@ -141,8 +141,8 @@ function StatusDot({ tone, pulse, size = 6 }: { tone: string; pulse?: boolean; s
 // Hierarchy is carried by tracking + ink weight, not by nested boxes.
 
 const TIER_STYLE: Record<string, { nm: string; row: string; dot: number }> = {
-  org:      { nm: 'text-[11.5px] uppercase text-blue-300', row: 'bg-blue-500/[0.045]', dot: 6 },
-  group:    { nm: 'text-[11px] uppercase text-white',      row: 'bg-white/[0.03]',    dot: 6 },
+  org:      { nm: 'text-[11.5px] uppercase text-blue-300', row: 'bg-blue-500/4.5', dot: 6 },
+  group:    { nm: 'text-[11px] uppercase text-white',      row: 'bg-white/3',    dot: 6 },
   site:     { nm: 'text-[10px] uppercase text-gray-400',   row: '',                    dot: 5 },
   location: { nm: 'text-[9.5px] uppercase text-gray-500',  row: '',                    dot: 5 },
 }
@@ -351,7 +351,7 @@ function DeviceNode({
       <div
         className={`relative flex items-center gap-3 py-2.5 pr-4 border-b border-gray-900 transition-colors group ${
           node.enabled ? 'hover:bg-blue-500/[0.035] cursor-pointer' : 'cursor-not-allowed'
-        } ${isAlerting ? 'bg-red-500/[0.02]' : ''}`}
+        } ${isAlerting ? 'bg-red-500/2' : ''}`}
         style={{ paddingLeft: `${16 + depth * 20}px` }}
         onClick={() => { if (node.enabled) onNavigate(node) }}
       >
@@ -365,7 +365,7 @@ function DeviceNode({
 
         {/* Expand toggle */}
         <button
-          className={`flex-shrink-0 w-2.5 text-[8px] leading-none text-gray-500 hover:text-blue-400 transition-colors ${!hasChildren ? 'invisible' : ''}`}
+          className={`shrink-0 w-2.5 text-[8px] leading-none text-gray-500 hover:text-blue-400 transition-colors ${!hasChildren ? 'invisible' : ''}`}
           onClick={e => { e.stopPropagation(); setExpanded(x => !x) }}
         >
           {expanded ? '▾' : '▸'}
@@ -397,10 +397,10 @@ function DeviceNode({
 
         {/* Alert badge */}
         {node.subtree_alerts > 0 && (
-          <span className={`flex-shrink-0 font-mono text-[9px] px-2 py-0.5 border whitespace-nowrap ${
+          <span className={`shrink-0 font-mono text-[9px] px-2 py-0.5 border whitespace-nowrap ${
             node.status === 'down'
-              ? 'text-red-500 border-red-500/40 bg-red-500/[0.06]'
-              : 'text-yellow-400 border-yellow-400/36 bg-yellow-400/[0.05]'
+              ? 'text-red-500 border-red-500/40 bg-red-500/6'
+              : 'text-yellow-400 border-yellow-400/36 bg-yellow-400/5'
           }`}>
             {node.direct_alerts > 0 && node.subtree_alerts > node.direct_alerts
               ? `${node.direct_alerts} + ${node.subtree_alerts - node.direct_alerts} below`
@@ -412,11 +412,11 @@ function DeviceNode({
         )}
 
         {/* Last seen */}
-        <span className="flex-shrink-0 font-mono text-[9px] text-gray-500 hidden lg:block w-[104px] text-right">
+        <span className="shrink-0 font-mono text-[9px] text-gray-500 hidden lg:block w-[104px] text-right">
           {fmtRelative(node.last_seen)}
         </span>
 
-        <span className="flex-shrink-0 text-[11px] text-gray-500 group-hover:text-blue-500 transition-colors">›</span>
+        <span className="shrink-0 text-[11px] text-gray-500 group-hover:text-blue-500 transition-colors">›</span>
       </div>
 
       {/* Children */}
@@ -486,7 +486,7 @@ function EnvironmentTree({
   return (
     <div className={`f-panel ${totalAlerting > 0 ? 'f-panel-alarm' : ''}`}>
       {/* Header */}
-      <div className={`f-head ${totalAlerting > 0 ? 'border-red-500/[0.22] bg-red-500/[0.022]' : ''}`}>
+      <div className={`f-head ${totalAlerting > 0 ? 'border-red-500/22 bg-red-500/[0.022]' : ''}`}>
         <span className="text-[10px] uppercase text-white whitespace-nowrap" style={{ letterSpacing: '0.32em' }}>
           Environment
         </span>
@@ -614,7 +614,7 @@ function TopSources({ sources }: { sources: Array<{ source_ip: string; count: nu
             />
             {/* lit cap at the end of the rail */}
             <span
-              className="absolute -top-[2px] w-px h-[5px]"
+              className="absolute top-[-2px] w-px h-[5px]"
               style={{ left: `${(s.count / max) * 100}%`, background: INSTRUMENT.goldHi,
                        boxShadow: `0 0 5px ${INSTRUMENT.goldHi}` }}
             />

@@ -49,18 +49,18 @@ function OidFormModal({ entry, onClose, onSaved }: {
             <label className="text-xs text-gray-400 block mb-1">OID string *</label>
             <input value={form.oid} onChange={e => setF('oid', e.target.value)} required disabled={editing}
               placeholder="1.3.6.1.2.1.1.1.0"
-              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 disabled:opacity-50" />
+              className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:outline-hidden focus:ring-1 focus:ring-blue-500 disabled:opacity-50" />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="text-xs text-gray-400 block mb-1">Name *</label>
               <input value={form.name} onChange={e => setF('name', e.target.value)} required placeholder="sysDescr"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">Data type</label>
               <select value={form.data_type} onChange={e => setF('data_type', e.target.value)}
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500">
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500">
                 {['gauge','counter','string','timeticks','ipaddress'].map(v => <option key={v} value={v}>{v}</option>)}
               </select>
             </div>
@@ -69,12 +69,12 @@ function OidFormModal({ entry, onClose, onSaved }: {
             <div>
               <label className="text-xs text-gray-400 block mb-1">Unit</label>
               <input value={form.unit} onChange={e => setF('unit', e.target.value)} placeholder="bps, %, ms…"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs text-gray-400 block mb-1">Description</label>
               <input value={form.description} onChange={e => setF('description', e.target.value)} placeholder="Optional"
-                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
             </div>
           </div>
           {error && <p className="text-xs text-red-400">{error}</p>}
@@ -210,7 +210,7 @@ export default function OidCatalog() {
 
       <div className="flex items-center gap-2">
         <input value={filter} onChange={e => setFilter(e.target.value)} placeholder="Filter by OID, name, or description…"
-          className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-1 focus:ring-blue-500" />
+          className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-hidden focus:ring-1 focus:ring-blue-500" />
         {filter && <button onClick={() => setFilter('')} className="text-xs text-gray-500 hover:text-gray-300">Clear</button>}
       </div>
 

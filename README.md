@@ -149,6 +149,7 @@ Per-device Metrics pages show Traffic / Packets / Errors & Discards / IP-Protoco
 - Python 3.11+
 - Node.js 20+ (for building the frontend — see [Frontend Build & Deploy](#frontend-build--deploy))
 - `sudo` access (installer creates the install directory, a systemd unit, and installs apt packages)
+- Browser: Safari 16.4+, Chrome 111+ or Firefox 128+ (required by Tailwind CSS 4)
 
 The installer (`install.sh`) installs the remaining system packages: `libssl-dev`, `libffi-dev` (for `cryptography`), and `libxmlsec1-dev`, `libxmlsec1-openssl`, `libxml2-dev`, `pkg-config`, `gcc` (for `python3-saml`, used by Okta SAML SSO).
 

@@ -95,7 +95,7 @@ export default function Login() {
           <BrandLockup markSize={54} descriptor="SNMP Telemetry Console" />
         </div>
 
-        <div className="f-panel f-tick-on bg-gray-950/80 backdrop-blur-sm p-8 space-y-6">
+        <div className="f-panel f-tick-on bg-gray-950/80 backdrop-blur-xs p-8 space-y-6">
 
           <div className="flex items-center gap-3">
             <span className="f-lbl f-lbl-gold">Authenticate</span>
@@ -109,9 +109,9 @@ export default function Login() {
                 type="button"
                 onClick={handleSamlLogin}
                 disabled={samlLoading}
-                className="w-full flex items-center justify-center gap-3 border border-blue-500/40 hover:border-blue-500 hover:bg-blue-500/[0.06] disabled:opacity-40 disabled:cursor-not-allowed text-blue-300 py-3 transition-colors f-lbl"
+                className="w-full flex items-center justify-center gap-3 border border-blue-500/40 hover:border-blue-500 hover:bg-blue-500/6 disabled:opacity-40 disabled:cursor-not-allowed text-blue-300 py-3 transition-colors f-lbl"
               >
-                <svg viewBox="0 0 28 28" className="w-4 h-4 flex-shrink-0" fill="none">
+                <svg viewBox="0 0 28 28" className="w-4 h-4 shrink-0" fill="none">
                   <circle cx="14" cy="14" r="12" stroke="currentColor" strokeWidth="1.5"/>
                   <circle cx="14" cy="14" r="5" fill="currentColor"/>
                 </svg>
@@ -120,9 +120,9 @@ export default function Login() {
 
               {localEnabled && (
                 <div className="flex items-center gap-3">
-                  <div className="flex-1 h-px bg-blue-500/[0.12]" />
+                  <div className="flex-1 h-px bg-blue-500/12" />
                   <span className="f-lbl">or</span>
-                  <div className="flex-1 h-px bg-blue-500/[0.12]" />
+                  <div className="flex-1 h-px bg-blue-500/12" />
                 </div>
               )}
             </>
@@ -157,7 +157,7 @@ export default function Login() {
             </div>
 
             {error && (
-              <div className="border border-red-500/40 bg-red-500/[0.06] px-3 py-2.5 text-red-400 text-[10px] uppercase tracking-[0.14em] leading-relaxed">
+              <div className="border border-red-500/40 bg-red-500/6 px-3 py-2.5 text-red-400 text-[10px] uppercase tracking-[0.14em] leading-relaxed">
                 {error}
               </div>
             )}
